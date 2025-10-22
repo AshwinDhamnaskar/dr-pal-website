@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Rajkumar Pal - Dermatologist</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><button onclick="showSection('home')">Home</button></li>
+        <li><button onclick="showSection('services')">Service</button></li>
+        <li><button onclick="showSection('about')">About</button></li>
+        <li><button onclick="showSection('testimonials')">Testimonial</button></li>
+        <li><button onclick="showSection('contact')">Contact</button></li>
+      </ul>
+      <div class="nav-buttons">
+        <button class="primary" onclick="showSection('appointment')">Make an Appointment</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+ <section id="home" class="section active hero">
+  <div class="hero-text">
+    <h1>Dr. Rajkumar Pal</h1>
+    <h2>DERMATOLOGIST</h2>
+    <p>Professional skin care treatments for skin, hair and nails.</p>
+    <button class="primary" onclick="showSection('appointment')">Make an appointment</button>
+  </div>
+  <div class="hero-image">
+    <img src="images/dr-raj.jpg" alt="Dr. Rajkumar Pal - Dermatologist" />
+  </div>
+</section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <ul>
+      <li>Acne & Scar Treatment</li>
+      <li>Hair Loss Solutions</li>
+      <li>Anti-Aging Therapies</li>
+      <li>Skin Allergy Management</li>
+    </ul>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <h2>Meet Dr. Rajkumar Pal</h2>
+    <p>Dr. Rajkumar Pal is a board-certified dermatologist with over 10 years of experience in treating skin, hair, and nail conditions. He is known for his compassionate care and personalized treatment plans.</p>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="section">
+    <h2>What Our Patients Say</h2>
+    <p>"Dr. Pal helped me regain confidence in my skin. His treatments are truly life-changing!"</p>
+    <p>"Professional, kind, and highly effective. I recommend him to everyone I know."</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Email: contact@drpalclinic.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <p>Address: 2nd Floor, Wellness Plaza, Kurla, Mumbai</p>
+  </section>
+
+  <!-- Appointment Section -->
+  <section id="appointment" class="section">
+    <h2>Book an Appointment</h2>
+    <form id="appointment-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Concern" required></textarea>
+      <button type="submit" class="primary">Submit</button>
+    </form>
+  </section>
+
+  <script>
+    function showSection(id) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => {
+        section.classList.toggle('active', section.id === id);
+      });
+    }
+
+    window.onload = () => showSection('home');
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("appointment-form");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Thank you! We'll get back to you soon.");
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
